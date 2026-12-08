@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bùi Anh Minh — Personal Portfolio</title>
+  <meta name="description" content="Trang cá nhân và portfolio của Bùi Anh Minh — Product Builder, Project Leader & Creative Technologist." />
+
+  <!-- Google Fonts (Hỗ trợ đầy đủ tiếng Việt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hello" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-name">Bùi Anh Minh</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links"></ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">VI / EN</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true"></div>
+
+  <main>
+    <!-- 1. Hello / Hero Section -->
+    <section id="hello" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="hero-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-availability"></span>
+            </div>
+
+            <h1 class="hero-title">
+              <span id="hero-greeting"></span><br />
+              <span class="highlight" id="hero-name">Bùi Anh Minh</span>
+            </h1>
+
+            <p class="hero-role" id="hero-role"></p>
+            <p class="hero-bio" id="hero-bio"></p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary" id="hero-cta-primary"></a>
+              <a href="#contact" class="btn btn-secondary" id="hero-cta-secondary"></a>
+            </div>
+          </div>
+
+          <div class="hero-card reveal">
+            <div class="portrait-frame">
+              <!-- Thay thế SVG bên dưới bằng thẻ <img src="avatar.jpg" alt="Bùi Anh Minh" /> khi bạn có ảnh chân dung -->
+              <svg viewBox="0 0 360 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa chân dung Bùi Anh Minh">
+                <defs>
+                  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#EBD9C8" />
+                    <stop offset="100%" stop-color="#D97757" stop-opacity="0.35" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="400" fill="url(#bgGrad)" />
+                <circle cx="290" cy="80" r="56" fill="#4A7C59" fill-opacity="0.22" />
+                <circle cx="75" cy="310" r="70" fill="#C86442" fill-opacity="0.18" />
+                <circle cx="180" cy="155" r="58" fill="#1C1917" fill-opacity="0.88" />
+                <path d="M80 370 C80 265, 280 265, 280 370 Z" fill="#1C1917" fill-opacity="0.88" />
+                <text x="180" y="172" text-anchor="middle" fill="#FAF8F5" font-family="Playfair Display, serif" font-size="42" font-weight="700">BM</text>
+              </svg>
+            </div>
+            <div class="portrait-caption">
+              <span class="portrait-location" id="portrait-location"></span>
+              <span id="portrait-note"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid reveal" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. My Journey Section -->
+    <section id="journey" class="section journey-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="journey-eyebrow"></span>
+          <h2 class="section-title" id="journey-title"></h2>
+          <p class="section-subtitle" id="journey-subtitle"></p>
+        </div>
+
+        <div class="journey-layout">
+          <div class="timeline reveal" id="timeline-list"></div>
+
+          <aside class="skills-panel reveal">
+            <h3 id="skills-title"></h3>
+            <div id="skills-container"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="projects-eyebrow"></span>
+          <h2 class="section-title" id="projects-title"></h2>
+          <p class="section-subtitle" id="projects-subtitle"></p>
+        </div>
+
+        <div class="filter-bar reveal" id="project-filters"></div>
+        <div class="projects-grid reveal" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. My Cherished Corner Section -->
+    <section id="corner" class="section corner-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="corner-eyebrow"></span>
+          <h2 class="section-title" id="corner-title"></h2>
+          <p class="section-subtitle" id="corner-subtitle"></p>
+        </div>
+
+        <div class="corner-grid">
+          <div class="hobbies-grid reveal" id="hobbies-grid"></div>
+
+          <div class="corner-right reveal">
+            <!-- Ambient Music Player -->
+            <div class="music-card">
+              <div class="music-header">
+                <span class="music-label" id="music-label"></span>
+                <div class="equalizer" id="equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="music-track" id="music-track"></div>
+              <div class="music-artist" id="music-artist"></div>
+              <div class="music-controls">
+                <button id="play-btn" class="play-btn" type="button" aria-label="Play or pause ambient music">▶</button>
+                <button id="next-track-btn" class="track-btn" type="button"></button>
+              </div>
+            </div>
+
+            <!-- Favorite Quote -->
+            <div class="quote-card">
+              <p class="quote-text" id="quote-text"></p>
+              <span class="quote-author" id="quote-author"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" id="contact-eyebrow"></span>
+          <h2 class="section-title" id="contact-title"></h2>
+          <p class="section-subtitle" id="contact-subtitle"></p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal" id="contact-cards"></div>
+
+          <form class="contact-form reveal" id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-name" id="label-name"></label>
+                <input type="text" id="input-name" required />
+              </div>
+              <div class="form-group">
+                <label for="input-email" id="label-email"></label>
+                <input type="email" id="input-email" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="input-subject" id="label-subject"></label>
+              <input type="text" id="input-subject" required />
+            </div>
+            <div class="form-group">
+              <label for="input-message" id="label-message"></label>
+              <textarea id="input-message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="form-submit-btn"></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div id="footer-copyright"></div>
+        <small id="footer-note"></small>
+      </div>
+      <a href="#hello" id="footer-top"></a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
